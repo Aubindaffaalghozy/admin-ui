@@ -1,5 +1,28 @@
-const city = "Ungaran";
-const street = "Jl. Gurita";
+export const users = [
+    {
+      name: "April",
+      email: "april@gmail.com",
+      street: "Jl. Indraprasta",
+      city: "Semarang",
+      age: 25, 
+      job: "Web Developer"
+    },
+    {
+      name: "Yani",
+      email: "yani@gmail.com",
+      street: "Jl. Imam Bonjol",
+      city: "Ungaran",
+    },
+    {
+      name: "Safitri",
+      email: "safitri@gmail.com",
+      street: "Jl. Pemuda",
+      city: "Kendal",
+    },
+  ];
+
+  const city = "Jakarta";
+  const street = "Jl Kebon Jeruk";
 
 export const getUsers = async () => {
   try {
@@ -17,16 +40,21 @@ export const getUsers = async () => {
   }
 };
 
+
 export const getPosts = async () => {
   try {
-    const response = await fetch("https://jsonplaceholder.typicode.com/posts");
+    const response = await fetch(
+      "https://jsonplaceholder.typicode.com/posts"
+    );
+
     if (!response.ok) {
-      throw new Error(`Permintaan gagal dengan status ${response.status}`);
+      throw new Error("Gagal mengambil data post");
     }
 
-    return await response.json();
+    const posts = await response.json();
+    return posts;
   } catch (error) {
-    console.error("[Services] Gagal mengambil post:", error);
+    console.error("[Services] Gagal mengambil data:", error.message);
     throw error;
   }
 };

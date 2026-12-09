@@ -1,40 +1,29 @@
-import { useState } from 'react'
-import PropTypes from "prop-types";
 
-function PostCard({ title, body, isDarkMode }) {
-    const [isClicked, setIsClicked] = useState(false);
+import React, { useState } from "react";
 
-    const handleKeyDown = (event) => {
-        if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            setIsClicked(true);
-        }
-    };
+function PostCard({ title, body }) {
+  const [clicked, setClicked] = useState(false);
 
-    return (
-        <article className={`cursor-pointer rounded-lg p-5 shadow-md transition-colors focus-visible:outline focus-visible:outline-2 
-            ${isDarkMode
-                ? isClicked ? "bg-blue-900 text-white focus-visible:outline-blue-300" : "bg-gray-800 text-white focus-visible:outline-blue-300"
-                : isClicked ? "bg-blue-100 text-gray-900 focus-visible:outline-blue-600" : "bg-white text-gray-900 focus-visible:outline-blue-600"
-            }`}
-            onClick={() => setIsClicked(true)}
-            onKeyDown={handleKeyDown}
-            role="button"
-            tabIndex={0}
-            aria-pressed={isClicked}>
+  function handleClick() {
+    setClicked(true);
+  }
 
-            <h2 className="mb-3 text-base font-semibold">{title}</h2>
-            <p className={`text-sm leading-6 ${isDarkMode ? "text-gray-300" : "text-gray-600"}`}>
-                {body}
-            </p>
-        </article>
-    );
+  return (
+    <div
+      onClick={handleClick}
+      className={`${
+        clicked ? "bg-blue-100" : "bg-white"
+      } p-4 rounded-lg shadow hover:shadow-md transition-colors cursor-pointer`}
+    >
+      <h2 className="text-lg font-semibold text-gray-800 mb-2">
+        {title}
+      </h2>
+
+      <p className="text-gray-600 text-sm">
+        {body}
+      </p>
+    </div>
+  );
 }
-
-PostCard.propTypes = {
-    title: PropTypes.string.isRequired,
-    body: PropTypes.string.isRequired,
-    isDarkMode: PropTypes.bool.isRequired,
-};
 
 export default PostCard;
