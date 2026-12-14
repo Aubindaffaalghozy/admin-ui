@@ -1,6 +1,7 @@
-import React from "react";
 import Card from "../Elements/Card";
 import DotsMobileStepper from "../Elements/DotsMobileStepper";
+import Icon from "../Elements/Icon";
+import { Link } from "react-router-dom";
 
 function CardBalance(props) {
   const { data } = props;

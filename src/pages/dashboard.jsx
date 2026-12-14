@@ -1,5 +1,4 @@
 
-import React from "react";
 import MainLayout from "../components/Layouts/MainLayout";
 import CardBalance from "../components/Fragments/CardBalance";
 import CardGoal from "../components/Fragments/CardGoal";
@@ -7,7 +6,14 @@ import CardUpcomingBill from "../components/Fragments/CardUpcomingBill";
 import CardRecentTransaction from "../components/Fragments/CardRecentTransaction";
 import CardStatistic from "../components/Fragments/CardStatistic";
 import CardExpenseBreakdown from "../components/Fragments/CardExpenseBreakdown";
-import { expensesBreakdowns, bills, transactions } from "../data";
+import {
+  expensesBreakdowns,
+  expensesStatistics,
+  balances,
+  goals,
+  bills,
+  transactions,
+} from "../data";
 
 function Dashboard() {
   console.log(transactions);
@@ -18,12 +24,12 @@ function Dashboard() {
 
         {/* Total Balance */}
         <div className="sm:col-span-4">
-          <CardBalance />
+          <CardBalance data={balances} />
         </div>
 
         {/* Goals */}
         <div className="sm:col-span-4">
-          <CardGoal />
+          <CardGoal data={goals} />
         </div>
 
         {/* Upcoming Bill */}
@@ -38,7 +44,24 @@ function Dashboard() {
 
         {/* Statistics */}
         <div className="sm:col-span-8">
-          <CardStatistic />
+          <CardStatistic
+            data={{
+              data: expensesStatistics,
+              dataKey: "date",
+              series: [
+                {
+                  dataKey: "amountThisWeek",
+                  label: "This Week",
+                  color: "#299D91",
+                },
+                {
+                  dataKey: "amountLastWeek",
+                  label: "Last Week",
+                  color: "#A2E7E0",
+                },
+              ],
+            }}
+          />
         </div>
 
         {/* Expenses Breakdown */}
