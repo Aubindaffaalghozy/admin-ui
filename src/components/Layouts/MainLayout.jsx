@@ -1,27 +1,38 @@
 
-import React from "react";
+import React, { useContext, useState } from "react";
 import Logo from "../Elements/Logo";
 import Input from "../Elements/Input";
 import NotificationsIcon from "@mui/icons-material/Notifications";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import Icon from "../Elements/Icon";
 import { NavLink } from "react-router-dom";
+import { ThemeContext } from "../../context/themeContext";
 
 function MainLayout(props) {
   const { children } = props;
 
-  const menu = [
-    { id: 1, name: "Overview", icon: <Icon.Overview />, link: "/" },
-    { id: 2, name: "Balances", icon: <Icon.Balance />, link: "/balance" },
-    { id: 3, name: "Transaction", icon: <Icon.Transaction />, link: "/transaction" },
-    { id: 4, name: "Bills", icon: <Icon.Bill />, link: "/bill" },
-    { id: 5, name: "Expenses", icon: <Icon.Expense />, link: "/expense" },
-    { id: 6, name: "Goals", icon: <Icon.Goal />, link: "/goal" },
-    { id: 7, name: "Settings", icon: <Icon.Setting />, link: "/setting" },
-  ];
+const themes = [
+  { name: "theme-green", bgcolor: "bg-[#299D91]", color: "#299D91" },
+  { name: "theme-blue", bgcolor: "bg-[#1E90FF]", color: "#1E90FF" },
+  { name: "theme-purple", bgcolor: "bg-[#6A5ACD]", color: "#6A5ACD" },
+  { name: "theme-pink", bgcolor: "bg-[#DB7093]", color: "#DB7093" },
+  { name: "theme-brown", bgcolor: "bg-[#8B4513]", color: "#8B4513" },
+];
+
+const { theme, setTheme } = useContext(ThemeContext);
+
+const menu = [
+  { id: 1, name: "Overview", link: "/", icon: null },
+  { id: 2, name: "Balances", link: "/balances", icon: null },
+  { id: 3, name: "Transactions", link: "/transactions", icon: null },
+  { id: 4, name: "Bills", link: "/bills", icon: null },
+  { id: 5, name: "Expenses", link: "/expenses", icon: null },
+  { id: 6, name: "Goals", link: "/goals", icon: null },
+  { id: 7, name: "Settings", link: "/settings", icon: null },
+];
 
   return (
-    <div className="flex min-h-screen">
+    <div className={`flex min-h-screen ${theme.name}`}>
 
       {/* Sidebar */}
       <aside className="bg-defaultBlack w-40 min-w-40 shrink-0 text-special-bg2 flex flex-col justify-between px-3 py-12">
@@ -57,17 +68,29 @@ function MainLayout(props) {
             ))}
           </nav>
         </div>
-
-        
+					<div>
+            Themes
+            <div className="flex flex-col sm:flex-row gap-2 items-center">
+              {themes.map((t) => (
+                <div
+                  key={t.name}
+                  className={`${t.bgcolor} w-6 h-6 rounded-md cursor-pointer mb-2`}
+                  onClick={() => setTheme(t)}
+                ></div>
+              ))}
+            </div>
+          </div>    
         {/* Logout dan Profile */}
         <div>
         {/* Logout */}
-        <div className="flex items-center bg-special-bg3 text-white px-3 py-3 rounded-md whitespace-nowrap">
-            <div className="shrink-0">
+        <NavLink to="/login">
+        <div className="flex bg-special-bg3 text-white px-4 py-3 rounded-md">
+            <div className="nx-auto sm:mx-0 text-primary">
             <Icon.Logout />
             </div>
-            <div className="ms-3">Logout</div>
+            <div className="ms-3 hidden sm:block">Logout</div>
         </div>
+        </NavLink>
 
         {/* Garis pemisah */}
         <div className="border my-8 border-b-special-bg"></div>
@@ -114,7 +137,7 @@ function MainLayout(props) {
 
           <div className="flex items-center">
             <div className="me-10">
-              <NotificationsIcon className="text-gray-01 scale-110" />
+              <NotificationsIcon className="text-primary scale-110" />
             </div>
 
             <Input
