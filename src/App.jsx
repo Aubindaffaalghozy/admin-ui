@@ -5,28 +5,56 @@ import SignUpPage from "./pages/signUp";
 import ErrorPage from "./pages/error";
 import DashboardPage from "./pages/dashboard";
 import BalancePage from "./pages/balance";
-import { createBrowserRouter, Link, RouterProvider } from "react-router-dom";
+import { createBrowserRouter, Link, Navigate, RouterProvider } from "react-router-dom";
+import { useContext } from "react";
+import { AuthContext } from "./context/authContext.jsx";
 
 function App() {
+  const { user } = useContext(AuthContext);
+
+  const RequireAuth = ({ children }) => {
+    return user ? children : <Link to="/login" />;
+  };
+
+  const NotRequireAuth = ({ children }) => {
+    return user ? <Navigate to="/" /> : children;
+  };
+
   const myRouter = createBrowserRouter([
-    {
-      path: "/",
-      element: <DashboardPage />,
-      errorElement: <ErrorPage />,
-    },
-    {
-      path: "/login",
-      element: <SignInPage />,
-    },
-    {
-      path: "/register",
-      element: <SignUpPage />,
-    },
-    {
-      path: "/balance",
-      element: <BalancePage />,
-    },
-  ]);
+      {
+        path: "/",
+        element: (
+          <RequireAuth>
+            <DashboardPage />
+          </RequireAuth>
+        ),
+        errorElement: <ErrorPage />,
+      },
+      {
+        path: "/login",
+        element: (
+          <NotRequireAuth>
+            <SignInPage />
+          </NotRequireAuth>
+        ),
+      },
+      {
+        path: "/register",
+        element: (
+          <NotRequireAuth>
+            <SignUpPage />
+          </NotRequireAuth>
+        ),
+      },
+      {
+        path: "/balance",
+        element: (
+          <RequireAuth>
+            <BalancePage />
+          </RequireAuth>
+        ),
+      },
+    ]);
 
   return <RouterProvider router={myRouter} />;
 }

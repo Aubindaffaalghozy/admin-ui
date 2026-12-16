@@ -1,5 +1,6 @@
 
 import React from "react";
+import PropTypes from "prop-types";
 
 function Button(props) { 
   const { children, type = "submit", variant = "primary" } = props;
@@ -21,5 +22,11 @@ function Button(props) {
     </>
   );
 }
+
+Button.propTypes = {
+  children: PropTypes.node,
+  type: PropTypes.oneOf(["submit", "button", "reset"]),
+  variant: PropTypes.oneOf(["primary", "secondary"]),
+};
 
 export default Button;
