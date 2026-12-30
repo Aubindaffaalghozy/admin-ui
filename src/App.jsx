@@ -5,7 +5,7 @@ import SignUpPage from "./pages/signUp";
 import ErrorPage from "./pages/error";
 import DashboardPage from "./pages/dashboard";
 import BalancePage from "./pages/balance";
-import { createBrowserRouter, Link, Navigate, RouterProvider } from "react-router-dom";
+import { createBrowserRouter, Navigate, RouterProvider } from "react-router-dom";
 import { useContext } from "react";
 import { AuthContext } from "./context/authContext.jsx";
 
@@ -13,7 +13,7 @@ function App() {
   const { user } = useContext(AuthContext);
 
   const RequireAuth = ({ children }) => {
-    return user ? children : <Link to="/login" />;
+    return user ? children : <Navigate to="/login" replace />;
   };
 
   const NotRequireAuth = ({ children }) => {

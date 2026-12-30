@@ -34,7 +34,7 @@ function GaugePointer(props) {
 }
 
 export default function CompositionExample(props) {
-  const { data } = props;
+  const { value } = props;
   const { theme } = React.useContext(ThemeContext);
 
   return (
@@ -43,7 +43,7 @@ export default function CompositionExample(props) {
       height={80}
       startAngle={-90}
       endAngle={90}
-      value={data}
+      value={value}
     >
       <GaugeReferenceArc />
       <GaugeValueArc sx={{ fill: theme.color }} />
